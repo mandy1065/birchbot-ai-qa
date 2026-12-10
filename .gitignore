@@ -4,3 +4,4 @@ __pycache__/
 data/index.json
 reports/
 .venv/
+reports_server.log
