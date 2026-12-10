@@ -4,6 +4,9 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
+# A pasted key often carries a hidden newline or space, which breaks the HTTP header.
+if os.getenv("OPENAI_API_KEY"):
+    os.environ["OPENAI_API_KEY"] = os.environ["OPENAI_API_KEY"].strip()
 
 MODEL = os.getenv("BIRCHBOT_MODEL", "gpt-4o-mini")
 EMBED_MODEL = os.getenv("BIRCHBOT_EMBED_MODEL", "text-embedding-3-small")

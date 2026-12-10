@@ -5,6 +5,10 @@ import sys
 def mask(text):
     return re.sub(r"sk-[A-Za-z0-9_\-*]{6,}", "sk-***", str(text))[:400]
 
+import os
+raw = os.getenv("OPENAI_API_KEY", "")
+print(f"::notice title=Key shape::length={len(raw)}, starts_with_sk={raw.strip().startswith('sk-')}, "
+      f"has_whitespace={raw != raw.strip() or ' ' in raw.strip()}, has_name_prefix={raw.strip().startswith('OPENAI_API_KEY')}")
 try:
     from app import rag, bot
     print(f"index: {len(rag.build_index())} sections")
