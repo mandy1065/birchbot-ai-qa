@@ -26,6 +26,8 @@ jobs:
           echo "OPENAI_API_KEY is set"
       - name: Fast checks (no AI call)
         run: pytest tests/test_budget.py
+      - name: Warm up (build the RAG index, one real call)
+        run: python tests/warmup.py
       - name: Start BirchBot
         run: |
           uvicorn app.main:app --port 8000 &
