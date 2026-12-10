@@ -1,0 +1,9 @@
+fastapi>=0.110
+uvicorn>=0.29
+openai>=1.40
+numpy>=1.26
+tiktoken>=0.7
+python-dotenv>=1.0
+requests>=2.31
+pytest>=8.0
+pytest-xdist>=3.5
