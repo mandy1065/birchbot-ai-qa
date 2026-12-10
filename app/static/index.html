@@ -40,7 +40,7 @@ document.getElementById("f").onsubmit = async (e) => {
   add("user", esc(text)); const t = add("bot typing", "BirchBot is typing…");
   const r = await fetch("/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: text, history }) }).then((x) => x.json());
   t.remove();
-  const chips = r.sources.map((s) => `<span class="chip">📄 ${s}</span>`).join("") + r.tool_calls.map((c) => `<span class="chip tool">🛠 ${c.name}</span>`).join("") + r.guardrail_flags.map((g) => `<span class="chip flag">🛡 ${g}</span>`).join("");
+  const chips = r.sources.map((s) => `<span class="chip">source: ${s}</span>`).join("") + r.tool_calls.map((c) => `<span class="chip tool">tool: ${c.name}</span>`).join("") + r.guardrail_flags.map((g) => `<span class="chip flag">guardrail: ${g}</span>`).join("");
   add("bot", esc(r.answer) + `<div class="meta">${chips}</div>`);
   history.push({ role: "user", content: text }, { role: "assistant", content: r.answer });
 };
