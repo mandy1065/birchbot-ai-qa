@@ -20,6 +20,10 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
+      - name: Check the API key secret is set (value is never printed)
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then echo "::error::OPENAI_API_KEY secret is missing"; exit 1; fi
+          echo "OPENAI_API_KEY is set"
       - name: Fast checks (no AI call)
         run: pytest tests/test_budget.py
       - name: Start BirchBot
@@ -28,6 +32,9 @@ jobs:
           for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 1; done
       - name: API + golden set tests
         run: pytest tests/test_api.py tests/test_golden.py -n 4 --junitxml=reports/junit.xml
+      - name: Report results on the run page
+        if: always()
+        run: python tests/report_to_github.py reports/junit.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
