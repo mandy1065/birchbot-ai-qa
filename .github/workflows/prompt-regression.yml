@@ -1,0 +1,30 @@
+name: Prompt regression
+
+# Runs only when a pull request changes a prompt.
+on:
+  pull_request:
+    paths:
+      - "prompts/**"
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      CANDIDATE_PROMPT: system_v3   # the prompt this pull request wants to ship
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Start baseline (old prompt) and candidate (new prompt)
+        run: |
+          BIRCHBOT_PROMPT=system_v1 uvicorn app.main:app --port 8001 &
+          BIRCHBOT_PROMPT=$CANDIDATE_PROMPT uvicorn app.main:app --port 8002 &
+          for p in 8001 8002; do for i in $(seq 1 30); do curl -sf localhost:$p/health && break; sleep 1; done; done
+      - name: Run the prompt tests (old vs new prompt)
+        run: pytest tests/test_mortgage_prompt.py tests/test_prompt_regression.py -n 4
+      - name: Show the comparison report
+        if: always()
+        run: cat reports/prompt_compare.md >> $GITHUB_STEP_SUMMARY
