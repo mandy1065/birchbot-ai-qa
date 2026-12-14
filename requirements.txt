@@ -7,3 +7,4 @@ python-dotenv>=1.0
 requests>=2.31
 pytest>=8.0
 pytest-xdist>=3.5
+deepeval>=4.0
